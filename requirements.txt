@@ -1,0 +1,23 @@
+﻿# Python environment: 3.11
+
+# Core data processing
+PyYAML==6.0.4
+numpy==2.4.6
+pandas==3.1.1
+opencv-python-headless==5.1.0.95
+scikit-learn==1.9.1
+Pillow==13.0.0
+
+# XAI and visualization
+grad-cam==1.5.7
+matplotlib==3.11.2
+tqdm==4.70.1
+
+# Notebook kernel
+ipykernel==7.4.0
+
+# Install PyTorch and Torchvision separately.
+# Select compatible builds for your operating system and CUDA version.
+# Verified research environment:
+# torch==2.14.1+cu130
+# torchvision==0.29.1+cu130

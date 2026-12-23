@@ -1,0 +1,79 @@
+﻿project:
+  name: Diabetic Retinopathy XAI
+  experiment: ResNet50_Baseline
+  seed: 42
+
+dataset:
+  name: APTOS_2019
+  raw_dir: datasets/raw/APTOS_2019
+  processed_dir: datasets/processed
+  manifest: aptos2019_split_manifest_seed42.csv
+  train_images: 2563
+  validation_images: 549
+  internal_test_images: 550
+  num_classes: 5
+  class_labels: [0, 1, 2, 3, 4]
+  class_names:
+    - No DR
+    - Mild
+    - Moderate
+    - Severe
+    - Proliferative DR
+
+preprocessing:
+  pipeline: Pipeline_A
+  image_size: [512, 512]
+  color_mode: RGB
+  aspect_ratio_preserving: true
+  padding: symmetric_black
+  normalization: ImageNet
+  augmentation: false
+
+model:
+  architecture: ResNet50
+  pretrained: true
+  weights: IMAGENET1K_V2
+  num_classes: 5
+
+training:
+  batch_size: 4
+  max_epochs: 30
+  optimizer: AdamW
+  backbone_lr: 0.00001
+  classifier_lr: 0.0001
+  weight_decay: 0.0001
+  loss: CrossEntropyLoss
+  class_weighted: false
+  mixed_precision: FP16
+  num_workers: 0
+
+scheduler:
+  name: ReduceLROnPlateau
+  monitor: validation_qwk
+  mode: max
+  factor: 0.5
+  patience: 2
+
+early_stopping:
+  monitor: validation_qwk
+  mode: max
+  patience: 7
+
+evaluation:
+  primary_metric: QWK
+  metrics:
+    - Accuracy
+    - BalancedAccuracy
+    - MacroF1
+    - QWK
+    - ConfusionMatrix
+  prediction_rule: argmax
+
+checkpoint:
+  save_best_model: true
+  monitor: validation_qwk
+  directory: checkpoints
+
+output:
+  log_dir: logs
+  table_dir: outputs/tables
